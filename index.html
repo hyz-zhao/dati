@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>答题闯关小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部状态栏 -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">分数:</span>
+                <span id="score" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">时间:</span>
+                <span id="timer" class="status-value">00:00</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">学科:</span>
+                <span id="subject" class="status-value">--</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">等级:</span>
+                <span id="level" class="status-value">1</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">经验:</span>
+                <span id="exp" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <button id="import-btn" class="import-btn">导入题库</button>
+            </div>
+            <div class="status-item">
+                <button id="challenge-mode-btn" class="challenge-mode-btn">计时挑战模式</button>
+            </div>
+        </div>
+
+        <!-- 题目卡片 -->
+        <div class="question-card">
+            <div class="question-number">
+                <span id="question-number">1/10</span>
+            </div>
+            <div class="question-text" id="question-text">
+                加载题目中...
+            </div>
+            <div class="options-container">
+                <button class="option-btn" data-option="A" id="option-A">
+                    A. <span class="option-text" id="option-text-A"></span>
+                </button>
+                <button class="option-btn" data-option="B" id="option-B">
+                    B. <span class="option-text" id="option-text-B"></span>
+                </button>
+                <button class="option-btn" data-option="C" id="option-C">
+                    C. <span class="option-text" id="option-text-C"></span>
+                </button>
+                <button class="option-btn" data-option="D" id="option-D">
+                    D. <span class="option-text" id="option-text-D"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- 游戏结束弹窗 -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <h2>游戏结束</h2>
+            <div class="result-item">
+                <span class="result-label">总得分:</span>
+                <span id="final-score" class="result-value">0</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">正确率:</span>
+                <span id="accuracy" class="result-value">0%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">等级:</span>
+                <span id="level" class="result-value">--</span>
+            </div>
+            <button id="restart-btn" class="restart-btn">重新开始</button>
+        </div>
+    </div>
+
+    <!-- 导入题库弹窗 -->
+    <div class="modal" id="import-modal">
+        <div class="modal-content">
+            <h2>导入题库</h2>
+            <div class="import-options">
+                <div class="import-option">
+                    <h3>JSON格式导入</h3>
+                    <textarea id="json-input" class="json-input" placeholder='请输入JSON格式的题库数据，例如：[{"subject":"语文","question":"问题","options":{"A":"选项A","B":"选项B","C":"选项C","D":"选项D"},"answer":"A"},...]'></textarea>
+                </div>
+                <div class="import-option">
+                    <h3>文本格式导入</h3>
+                    <textarea id="text-input" class="text-input" placeholder='请按格式输入题目：\n学科\n问题\nA. 选项A\nB. 选项B\nC. 选项C\nD. 选项D\n答案：A\n\n（多个题目请用空行分隔）'></textarea>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancel-import-btn" class="cancel-btn">取消</button>
+                <button id="confirm-import-btn" class="confirm-btn">确认导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 升级弹窗 -->
+    <div class="modal" id="level-up-modal">
+        <div class="modal-content">
+            <h2 class="level-up-title">🎉 升级了！</h2>
+            <div class="level-up-info">
+                <div class="level-up-item">
+                    <span class="level-up-label">新等级:</span>
+                    <span id="new-level" class="level-up-value">2</span>
+                </div>
+                <div class="level-up-item">
+                    <span class="level-up-label">解锁皮肤:</span>
+                    <span id="unlocked-skin" class="level-up-value">进阶皮肤</span>
+                </div>
+            </div>
+            <div class="level-up-animation">
+                <div class="level-up-star"></div>
+                <div class="level-up-star"></div>
+                <div class="level-up-star"></div>
+            </div>
+            <button id="close-level-up-btn" class="confirm-btn">确定</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
